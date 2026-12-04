@@ -37,7 +37,7 @@ export default function MyTicketsPage() {
   const visible = useMemo(() => {
     const term = search.trim().toLowerCase();
     return tickets
-      .filter((t) => scope === 'all' || ownerId(t) === String(user.id))
+      .filter((t) => (isAdmin && scope === 'all') || ownerId(t) === String(user.id ?? user._id))
       .filter((t) => status === 'All' || t.status === status)
       .filter(
         (t) =>
@@ -46,7 +46,7 @@ export default function MyTicketsPage() {
           t.description?.toLowerCase().includes(term) ||
           shortId(t._id).toLowerCase().includes(term.replace(/^#?/, '#'))
       );
-  }, [tickets, scope, status, search, user.id]);
+  }, [tickets, scope, status, search, user.id, user._id, isAdmin]);
 
   return (
     <div className="page">
@@ -135,7 +135,7 @@ export default function MyTicketsPage() {
               </table>
             </div>
             <p className="table-foot muted">
-              Showing {visible.length} of {scope === 'all' ? tickets.length : tickets.filter((t) => ownerId(t) === String(user.id)).length} tickets
+              Showing {visible.length} of {scope === 'all' ? tickets.length : tickets.filter((t) => ownerId(t) === String(user.id ?? user._id)).length} tickets
             </p>
           </>
         )}

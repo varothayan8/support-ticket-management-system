@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {canViewTicket,profileChanges} from '../src/utils/access.js';
+import {countByStatus,shortId} from '../src/utils/format.js';
+test('owner can view own ticket',()=>assert.equal(canViewTicket({createdBy:{_id:'1'}},{id:'1',role:'user'}),true));
+test('other user cannot view ticket',()=>assert.equal(canViewTicket({createdBy:'1'},{id:'2',role:'user'}),false));
+test('admin can view ticket',()=>assert.equal(canViewTicket({createdBy:'1'},{id:'2',role:'admin'}),true));
+test('anonymous cannot view ticket',()=>assert.equal(canViewTicket({createdBy:'1'},null),false));
+test('profile strips role and blank password',()=>assert.deepEqual(profileChanges({name:' A ',email:'a@b.ca',password:'',role:'admin'}),{name:'A',email:'a@b.ca'}));
+test('profile rejects mismatched passwords',()=>assert.throws(()=>profileChanges({name:'A',email:'a@b.ca',password:'abcdef',confirm:'xxxxxx'})));
+test('dashboard counts statuses',()=>assert.deepEqual(countByStatus([{status:'Open'},{status:'Resolved'}]),{total:2,open:1,inProgress:0,resolved:1}));
+test('ticket ID display',()=>assert.equal(shortId('123abcdef'),'#ABCDEF'));

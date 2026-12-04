@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteTicket, getTicket, updateTicket } from '../api/ticketApi';
 import { getErrorMessage } from '../api/client';
+import { canViewTicket } from '../utils/access';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Alert, ConfirmModal, Loader } from '../components/Feedback';
@@ -29,20 +30,23 @@ export default function TicketDetailsPage() {
     setLoading(true);
     setError('');
     try {
-      setTicket(await getTicket(id));
+      const result = await getTicket(id);
+      if (!canViewTicket(result, user)) { setTicket(null); setError('You do not have access to this ticket.'); return; }
+      setTicket(result);
     } catch (err) {
+      setTicket(null);
       setError(getErrorMessage(err, 'Could not load this ticket.'));
     } finally {
       setLoading(false);
     }
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => {
     load();
   }, [load]);
 
   // Same rule as the backend: the ticket creator or an admin can edit / delete
-  const canManage = ticket && (isAdmin || ownerId(ticket) === String(user.id));
+  const canManage = ticket && (isAdmin || ownerId(ticket) === String(user.id ?? user._id));
 
   const startEdit = () => {
     setForm({

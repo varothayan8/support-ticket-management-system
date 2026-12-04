@@ -815,3 +815,18 @@ textarea {
 @media (max-width: 420px) {
   .hide-xs { display: none; }
 }
+
+/* Part 2 pages */
+.landing { min-height:100vh; background:var(--grey-50); }
+.landing-nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:18px max(24px, calc((100% - 1120px)/2)); background:white; border-bottom:1px solid var(--grey-300); }
+.landing-nav img { width:180px; display:block; }
+.landing-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.landing-body { max-width:1120px; margin:auto; padding:32px 24px; display:grid; gap:24px; }
+.landing-intro { padding:32px; border-radius:12px; background:var(--white); }
+.landing-intro h1 { font-size:clamp(28px,4vw,44px); margin-bottom:14px; }
+.landing-intro p { margin:12px 0 20px; }
+.landing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; }
+.landing-grid article,.landing-body > .card,.profile-card { padding:24px; }
+.landing-grid h2 { font-size:18px; margin-bottom:8px; }
+.profile-card { display:grid; gap:16px; }
+.profile-card > button { justify-self:start; }

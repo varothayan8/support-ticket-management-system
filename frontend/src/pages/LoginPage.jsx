@@ -18,7 +18,7 @@ export default function LoginPage({ mode = 'login' }) {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const redirectTo = location.state?.from?.pathname || '/dashboard';
+  const redirectTo = location.state?.from?.pathname || '/home';
 
   if (isAuthenticated) return <Navigate to={redirectTo} replace />;
 
@@ -117,13 +117,13 @@ export default function LoginPage({ mode = 'login' }) {
             </button>
           </form>
 
+          <p className="auth-switch"><Link to="/">Back to Home</Link></p>
           <p className="auth-switch">
             {isRegister ? 'Already have an account? ' : "Don't have an account? "}
             <Link to={isRegister ? '/login' : '/register'} onClick={switchMode}>
               {isRegister ? 'Login' : 'Register here'}
             </Link>
           </p>
-          <p className="muted">Final Release – deployed on Render with automatic updates from GitHub.</p>
         </div>
       </section>
     </div>
