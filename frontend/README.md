@@ -1,6 +1,6 @@
-﻿# GodzillaCoder SupportDesk â€“ Frontend
+# GodzillaCoder SupportDesk – Frontend
 
-React frontend for the **Support Ticket Management System** (COMP229 â€“ Web Application Development, Centennial College, team **GodzillaCoder**).
+React frontend for the **Support Ticket Management System** (COMP229 – Web Application Development, Centennial College, team **GodzillaCoder**).
 
 It connects to the existing Express/MongoDB backend (`Project A`) **without changing it**.
 
@@ -11,16 +11,16 @@ It connects to the existing Express/MongoDB backend (`Project A`) **without chan
 
 ## Run it (Windows + VS Code)
 
-See **[../RUN_GUIDE.md](../RUN_GUIDE.md)** for the full guide. From the project root, `npm install` then `npm run dev` starts everything. To run the parts separately:
+See **[RUN_GUIDE.md](RUN_GUIDE.md)** for the full step-by-step guide. Short version:
 
 ```powershell
-# Terminal 1 â€“ backend
-cd backend
+# Terminal 1 – backend
+cd "Project A"
 npm install
 npm start          # http://localhost:5000
 
-# Terminal 2 â€“ frontend
-cd frontend
+# Terminal 2 – frontend
+cd godzillacoder-supportdesk-frontend
 npm install
 npm run dev        # http://localhost:5173
 ```
@@ -38,7 +38,7 @@ If your backend uses another port, copy `.env.example` to `.env` and change `VIT
 | My Tickets | `/tickets` | `GET /api/tickets` |
 | Ticket Details | `/tickets/:id` | `GET`, `PUT`, `DELETE /api/tickets/:id` |
 | Admin Dashboard | `/admin` | `GET /api/tickets`, `GET /api/users`, `PUT/DELETE /api/tickets/:id`, `PUT/DELETE /api/users/:id` |
-| Sign out | â€“ | `GET /api/auth/signout` (then the token is deleted) |
+| Sign out | – | `GET /api/auth/signout` (then the token is deleted) |
 
 ## Notes about the current backend
 
@@ -46,7 +46,7 @@ These are behaviours of `Project A`; the frontend works with them as they are.
 
 1. `GET /api/tickets` returns **all** tickets. The frontend shows regular users only their own tickets (filtered by `createdBy`). Administrators see everything.
 2. `GET /api/users` is allowed for any logged-in user. The Admin page is hidden from non-admins in the UI, but the API itself does not check the role. A one-line `if (req.user.role !== 'admin')` check in the backend would close this.
-3. The registration form never sends a `role`, so new accounts are always `user`. The first admin is set up directly in MongoDB (see ../RUN_GUIDE.md, step 6).
+3. `POST /api/auth/register` accepts a `role` field. The registration form never sends it, so new accounts are always `user`. Create the first admin with Postman/Thunder Client (see RUN_GUIDE.md).
 4. Comments, categories and agent assignment are **not** supported by the backend, so they are not shown anywhere.
 
 ## Folder structure

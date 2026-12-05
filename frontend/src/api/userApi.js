@@ -10,3 +10,5 @@ export const updateUser = (id, changes) =>
 
 // DELETE /api/users/:id -> { message }  (owner or admin)
 export const deleteUser = (id) => api.delete(`/users/${id}`).then((res) => res.data);
+
+export const getUser = (id) => api.get(`/users/${id}`).then((res) => res.data);

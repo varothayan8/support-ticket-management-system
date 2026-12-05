@@ -56,6 +56,15 @@ export function AuthProvider({ children }) {
     setSession(null);
   }, []);
 
+  const refreshProfile = useCallback((changes) => {
+    setSession(current => {
+      if (!current) return current;
+      const next = { ...current, user: { ...current.user, name: changes.name, email: changes.email } };
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const value = useMemo(
     () => ({
       user: session?.user || null,
@@ -66,8 +75,9 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      refreshProfile,
     }),
-    [session, signedOut, login, register, logout]
+    [session, signedOut, login, register, logout, refreshProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

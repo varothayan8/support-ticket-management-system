@@ -5,3 +5,7 @@ dist
 *.log
 .DS_Store
 cypress.env.json
+
+# Cypress artifacts
+cypress/videos/
+cypress/screenshots/

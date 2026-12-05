@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
@@ -9,9 +9,14 @@ import TicketDetailsPage from './pages/TicketDetailsPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import NotFoundPage from './pages/NotFoundPage';
 
+import HomePage, { SignedInHome } from './pages/HomePage';
+import MyProfilePage from './pages/MyProfilePage';
+import UsersPage from './pages/UsersPage';
+
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<HomePage />} />
       {/* Page 1: Login and Registration (public) */}
       <Route path="/login" element={<LoginPage mode="login" />} />
       <Route path="/register" element={<LoginPage mode="register" />} />
@@ -24,7 +29,9 @@ export default function App() {
           </ProtectedRoute>
         }
       >
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/home" element={<SignedInHome />} />
+        <Route path="/profile" element={<MyProfilePage />} />
+        <Route path="/users" element={<UsersPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />            {/* Page 2 */}
         <Route path="/tickets/new" element={<CreateTicketPage />} />       {/* Page 3 */}
         <Route path="/tickets" element={<MyTicketsPage />} />              {/* Page 4 */}

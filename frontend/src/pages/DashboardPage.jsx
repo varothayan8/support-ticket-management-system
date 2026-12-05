@@ -21,13 +21,13 @@ export default function DashboardPage() {
     try {
       const all = await getTickets();
       // The backend returns every ticket. Regular users only see their own here.
-      setTickets(isAdmin ? all : all.filter((t) => ownerId(t) === String(user.id)));
+      setTickets(isAdmin ? all : all.filter((t) => ownerId(t) === String(user.id ?? user._id)));
     } catch (err) {
       setError(getErrorMessage(err, 'Could not load tickets.'));
     } finally {
       setLoading(false);
     }
-  }, [isAdmin, user.id]);
+  }, [isAdmin, user.id, user._id]);
 
   useEffect(() => {
     load();

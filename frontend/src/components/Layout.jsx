@@ -11,10 +11,15 @@ import {
   IconPlus,
   IconShield,
   IconTicket,
+  IconUsers,
+  IconEdit,
 } from './Icons';
 
 // Page titles shown in the top bar
 const titles = [
+  ['/home', 'Home'],
+  ['/users', 'Users'],
+  ['/profile', 'My Profile'],
   ['/dashboard', 'Dashboard'],
   ['/tickets/new', 'Create Ticket'],
   ['/tickets/', 'Ticket Details'],
@@ -36,13 +41,16 @@ export default function Layout() {
 
   const handleLogout = () => {
     logout();
-    navigate('/login', { replace: true });
+    navigate('/', { replace: true });
   };
 
   const links = [
+    { to: '/home', label: 'Home', icon: <IconDashboard /> },
     { to: '/dashboard', label: 'Dashboard', icon: <IconDashboard /> },
     { to: '/tickets', label: 'My Tickets', icon: <IconTicket />, end: true },
     { to: '/tickets/new', label: 'Create Ticket', icon: <IconPlus /> },
+    { to: '/users', label: 'Users', icon: <IconUsers /> },
+    { to: '/profile', label: 'My Profile', icon: <IconEdit /> },
   ];
   if (isAdmin) links.push({ to: '/admin', label: 'Admin Dashboard', icon: <IconShield /> });
 
