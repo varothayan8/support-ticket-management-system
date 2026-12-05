@@ -124,6 +124,7 @@ export default function LoginPage({ mode = 'login' }) {
               {isRegister ? 'Login' : 'Register here'}
             </Link>
           </p>
+          <p className="muted">Final Release – deployed on Render with automatic updates from GitHub.</p>
         </div>
       </section>
     </div>
